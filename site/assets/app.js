@@ -75,15 +75,59 @@ window.addEventListener('pageshow',restoreEntryPosition);
 
 const gallery=$('.gallery-dialog');
 if(gallery){
-  let trigger=null;
+  let trigger=null,group=[],activeIndex=0,swipeStart=null;
+  const canvas=$('.gallery-canvas',gallery);
+  const image=$('img',canvas);
+  const navigation=document.createElement('div');
+  navigation.className='gallery-navigation';navigation.hidden=true;
+  navigation.setAttribute('role','group');navigation.setAttribute('aria-label','同组活动照片');
+  navigation.innerHTML='<button type="button" data-gallery-previous aria-label="上一张活动照片">‹</button><span class="gallery-position" role="status" aria-live="polite" aria-atomic="true"></span><button type="button" data-gallery-next aria-label="下一张活动照片">›</button>';
+  $('.gallery-chrome',gallery).insertBefore(navigation,$('[data-close-gallery]',gallery));
+  const position=$('.gallery-position',navigation);
+  image.draggable=false;
+  function showImage(index){
+    if(!group.length)return;
+    activeIndex=(index+group.length)%group.length;
+    const item=group[activeIndex];
+    image.src=item.dataset.galleryImage;image.alt=item.dataset.galleryAlt||'作品大图';
+    $('.gallery-caption',gallery).textContent=image.alt;
+    position.textContent=group.length>1?`${activeIndex+1} / ${group.length}`:'';
+  }
   $$('[data-gallery-image]').forEach(button=>button.addEventListener('click',()=>{
-    trigger=button;const img=$('.gallery-canvas img',gallery);img.src=button.dataset.galleryImage;img.alt=button.dataset.galleryAlt||'作品大图';$('.gallery-caption',gallery).textContent=img.alt;
+    trigger=button;
+    const activity=button.closest('.activity-card');
+    group=activity?$$('[data-gallery-image]',activity):[button];
+    navigation.hidden=group.length<2;
+    gallery.classList.toggle('gallery-grouped',group.length>1);
+    swipeStart=null;showImage(group.indexOf(button));
     gallery.showModal();document.body.classList.add('dialog-open');$('[data-close-gallery]',gallery).focus();
   }));
+  $('[data-gallery-previous]',navigation).addEventListener('click',()=>showImage(activeIndex-1));
+  $('[data-gallery-next]',navigation).addEventListener('click',()=>showImage(activeIndex+1));
+  gallery.addEventListener('keydown',event=>{
+    if(group.length<2||event.altKey||event.ctrlKey||event.metaKey)return;
+    if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+      event.preventDefault();showImage(activeIndex+(event.key==='ArrowRight'?1:-1));
+    }
+  });
+  canvas.addEventListener('pointerdown',event=>{
+    if(!event.isPrimary){swipeStart=null;return;}
+    if(group.length<2||event.button!==0)return;
+    swipeStart={id:event.pointerId,x:event.clientX,y:event.clientY};
+    canvas.setPointerCapture(event.pointerId);
+  });
+  canvas.addEventListener('pointerup',event=>{
+    if(!swipeStart||swipeStart.id!==event.pointerId)return;
+    const dx=event.clientX-swipeStart.x,dy=event.clientY-swipeStart.y;
+    swipeStart=null;
+    if(Math.abs(dx)>=45&&Math.abs(dx)>Math.abs(dy)*1.3)showImage(activeIndex+(dx<0?1:-1));
+  });
+  canvas.addEventListener('pointercancel',()=>{swipeStart=null;});
+  canvas.addEventListener('lostpointercapture',()=>{swipeStart=null;});
   function close(){gallery.close();}
   $('[data-close-gallery]',gallery).addEventListener('click',close);
   gallery.addEventListener('click',event=>{if(event.target===gallery)close();});
-  gallery.addEventListener('close',()=>{document.body.classList.remove('dialog-open');if(trigger)trigger.focus();});
+  gallery.addEventListener('close',()=>{document.body.classList.remove('dialog-open');group=[];swipeStart=null;if(trigger)trigger.focus();});
 }
 $$('video').forEach(video=>video.addEventListener('error',()=>{const status=$('.video-error');if(status)status.hidden=false;}));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)$$('video').forEach(video=>video.pause());});

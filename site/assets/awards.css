@@ -21,5 +21,9 @@ body[data-page=awards] .site-header{background:#f1f2eef5}
 .award-project-link svg{width:18px;height:18px}
 .award-project-link:hover{color:var(--olive);border-color:currentColor}
 .award-project-link:focus-visible{outline:2px solid var(--olive);outline-offset:5px}
+.award-certificates{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px}
+.award-certificate{display:inline-flex;align-items:center;min-height:44px;padding:6px 0;border:0;border-bottom:1px solid #879681;background:transparent;color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+.award-certificate:hover{color:var(--olive);border-color:currentColor}
+.award-certificate:focus-visible{outline:2px solid var(--olive);outline-offset:5px}
 @media(max-width:1100px){.awards-category{gap:32px}.awards-list li{gap:20px}.award-result{max-width:38%}}
 @media(max-width:760px){.awards-category{grid-template-columns:1fr;gap:22px}.awards-category-heading>p{margin-top:10px}.awards-list li{padding:24px 0;gap:14px}.award-result{align-items:flex-start;flex-direction:row;gap:14px;max-width:100%;flex-wrap:wrap}.award-result strong{font-size:15px}.award-kind{margin-bottom:10px!important}.award-group-title{padding-bottom:16px}.curation-heading{margin-top:38px}.awards-list .award-work{font-size:13px}.awards-intro h1>span{white-space:normal}.awards-list h3{overflow-wrap:anywhere}}

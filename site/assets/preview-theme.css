@@ -1,0 +1,246 @@
+/* Detail pages share the reference palette; every home comparison stays intact. */
+html:has(> body:not([data-page="home"])),
+body:not([data-page="home"]) {
+  --ground: #08090e;
+  --paper: #10121c;
+  --soft: #151725;
+  --ink: #f2f3f8;
+  --secondary: #a7adbf;
+  --olive: #b6b0ff;
+  --edge: #343045;
+  --grass: #b6b0ff;
+  --grass-bright: #d1ccff;
+  --grass-text: #b6b0ff;
+  --grass-pale: #201d33;
+  --preview-cyan: #8dd8eb;
+  background: var(--ground);
+  color: var(--ink);
+  color-scheme: dark;
+  scrollbar-color: #59516f var(--ground);
+}
+
+html:has(> body:not([data-page="home"]))::-webkit-scrollbar-thumb,
+body:not([data-page="home"]) ::-webkit-scrollbar-thumb {
+  background: #59516f;
+  border-color: var(--ground);
+}
+
+body:not([data-page="home"]) ::selection {
+  background: #b6b0ff;
+  color: #08090e;
+}
+
+body:not([data-page="home"]) .site-header {
+  background: #08090ef5;
+  border-bottom-color: var(--edge);
+  color: var(--ink);
+}
+
+body:not([data-page="home"]) .site-header nav {
+  background: var(--ground);
+  border-color: var(--edge);
+  box-shadow: none;
+}
+
+body:not([data-page="home"]) .brand-dot {
+  background: var(--preview-cyan);
+}
+
+body:not([data-page="home"]) :is(.wordmark, h1, h2, h3, .project-facts dd, .project-contribution dd) {
+  color: var(--ink);
+}
+
+body:not([data-page="home"]) :is(.project-subtitle, .project-meta, .project-story p, .project-facts dt, .project-contribution dt, .project-recognition h3, .film-section-heading span, .film-description, .video-error, .film-watch-pending, .film-watch-help, .project-media-pending span) {
+  color: var(--secondary);
+}
+
+body:not([data-page="home"]) .project-story .story-lead {
+  color: var(--ink);
+}
+
+body:not([data-page="home"]) :is(.project-header .back-link, .project-header .project-contact, .contact-outline, .text-link, .image-gallery-link, .awards-nav > a, .film-watch-link, .film-qr-open, .film-direct-link) {
+  color: var(--ink);
+  background: var(--paper);
+  border-color: var(--edge);
+}
+
+body:not([data-page="home"]) :is(.project-header .back-link, .project-header .project-contact, .contact-outline, .text-link, .image-gallery-link, .awards-nav > a, .film-watch-link, .film-qr-open, .film-direct-link):hover {
+  color: var(--olive);
+  background: var(--soft);
+  border-color: var(--olive);
+}
+
+body:not([data-page="home"]) :is(.button-dark, .contact-primary, .film-qr-button) {
+  background: var(--olive);
+  color: var(--ground);
+  border-color: var(--olive);
+}
+
+body:not([data-page="home"]) :is(.button-dark, .contact-primary, .film-qr-button):hover {
+  background: var(--grass-bright);
+  color: var(--ground);
+  border-color: var(--grass-bright);
+}
+
+body:not([data-page="home"]) :is(.media-frame, .image-card-media, .project-hero, .project-media-pending, .media-error-message, .project-film video) {
+  background: var(--paper);
+}
+
+body:not([data-page="home"]) :is(.project-hero > figcaption, .project-gallery-item figcaption) {
+  background: var(--ground);
+  color: var(--secondary);
+}
+
+body:not([data-page="home"]) .image-zoom-label {
+  background: #10121cf2;
+  color: var(--ink);
+  border-color: #655c83;
+}
+
+body:not([data-page="home"]) :is(.project-facts, .project-recognition, .project-recognition a, .project-next) {
+  border-color: var(--edge);
+}
+
+body:not([data-page="home"]) :is(.project-recognition a:hover, .project-next > a:last-child:hover) {
+  color: var(--olive);
+}
+
+body:not([data-page="home"]) .project-next > a:last-child > span {
+  color: var(--secondary);
+}
+
+body:not([data-page="home"]) .project-footer {
+  background: var(--paper);
+  border-color: var(--edge);
+}
+
+body:not([data-page="home"]) .project-footer > span {
+  color: var(--secondary);
+}
+
+/* Collection captions use the same hierarchy as the project metadata. */
+body:not([data-page="home"]) .image-creation {
+  background: var(--ground);
+  color: var(--ink);
+}
+
+body:not([data-page="home"]) :is(.image-card-caption p, .image-card-caption time, .image-section-intro > span, .image-section-heading .image-section-intro p, .image-section-footer p) {
+  color: var(--secondary);
+}
+
+body:not([data-page="home"]) .image-card > a:hover h3 {
+  color: var(--olive);
+}
+
+/* Award records retain their existing groups, ranks and certificate controls. */
+body:not([data-page="home"]) :is(.awards-intro h1 > span, .awards-lead, .awards-category-heading > span, .awards-category-heading > p, .awards-list p, .awards-list span) {
+  color: var(--secondary);
+}
+
+body:not([data-page="home"]) .awards-eyebrow {
+  color: var(--preview-cyan);
+}
+
+body:not([data-page="home"]) :is(.awards-category, .awards-list li, .award-group-title) {
+  border-color: var(--edge);
+}
+
+body:not([data-page="home"]) .awards-list .award-kind {
+  background: var(--soft);
+  color: var(--olive);
+  border-color: #59516f;
+}
+
+body:not([data-page="home"]) [data-record-type="shortlist"] .award-kind {
+  color: var(--preview-cyan);
+  border-color: #426875;
+}
+
+body:not([data-page="home"]) .award-result strong {
+  color: var(--ink);
+}
+
+body:not([data-page="home"]) :is(.award-certificate, .award-project-link) {
+  color: var(--olive);
+  border-color: #655c83;
+}
+
+body:not([data-page="home"]) :is(.award-certificate, .award-project-link):hover {
+  color: var(--preview-cyan);
+  border-color: var(--preview-cyan);
+}
+
+/* Image and QR pixels remain untouched; only their surrounding UI is themed. */
+body:not([data-page="home"]) .gallery-dialog {
+  --ink: #f2f3f8;
+  --secondary: #a7adbf;
+  --olive: #b6b0ff;
+  background: var(--ground);
+  color: var(--ink);
+}
+
+body:not([data-page="home"]) .gallery-chrome {
+  background: var(--paper);
+  border-bottom: 1px solid var(--edge);
+}
+
+body:not([data-page="home"]) :is(.gallery-chrome .icon-button, .gallery-navigation button, .contact-qr-header .icon-button, .film-qr-header button) {
+  color: var(--ink);
+  border-color: #655c83;
+}
+
+body:not([data-page="home"]) .gallery-navigation button:hover {
+  background: var(--soft);
+}
+
+body:not([data-page="home"]) :is(.gallery-caption, .contact-qr-dialog p, .film-qr-dialog p) {
+  color: var(--secondary);
+}
+
+body:not([data-page="home"]) :is(.contact-qr-dialog, .film-qr-dialog) {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--edge);
+  color-scheme: dark;
+  box-shadow: 0 24px 100px #0009;
+}
+
+body:not([data-page="home"]) :is(.contact-qr-header, .film-qr-header) {
+  color: var(--preview-cyan);
+}
+
+body:not([data-page="home"]) :is(.gallery-dialog, .contact-qr-dialog, .film-qr-dialog)::backdrop {
+  background: #05060bd9;
+}
+
+body:not([data-page="home"]) :is(.skip-link, .toast) {
+  background: var(--olive);
+  color: var(--ground);
+}
+
+body:not([data-page="home"]) :focus-visible {
+  outline-color: var(--preview-cyan);
+}
+
+body:not([data-page="home"]) :is(.gallery-chrome .icon-button, .gallery-navigation button, .image-card a, .image-gallery-link, .award-certificate, .award-project-link):focus-visible,
+body:not([data-page="home"]) :is(.contact-qr-dialog, .film-qr-dialog) :focus-visible {
+  outline-color: var(--preview-cyan);
+}
+
+/* The minimal 404 document has an implicit body and no data-page attribute. */
+body:not([data-page]) > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--edge);
+  border-radius: 5px;
+  background: var(--paper);
+  color: var(--olive);
+  text-decoration: none;
+}
+
+body:not([data-page]) > a:hover {
+  background: var(--soft);
+  border-color: var(--olive);
+}

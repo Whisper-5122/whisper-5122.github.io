@@ -1,0 +1,133 @@
+/* Review controls are outside the portfolio; the three variants share all assets. */
+.study-toolbar{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:4px;padding:5px 7px;border:1px solid #bac6b0;background:#fffffff2;box-shadow:0 5px 24px #172a0e18;border-radius:999px;font:14px/1.4 Arial,"PingFang SC",sans-serif;white-space:nowrap;backdrop-filter:blur(14px)}
+.study-toolbar-label{padding:0 12px;color:#53634e;font-size:12px}
+.study-toolbar a{padding:10px 14px;border-radius:999px;min-height:40px;display:flex;align-items:center;color:#1b2b1c}
+.study-toolbar a[aria-current]{background:#1b2b1c;color:#fff}
+.study-toolbar a:focus-visible{outline:2px solid #416d1a;outline-offset:2px}
+.study-replay{font:inherit;color:#1b2b1c;padding:10px 14px;min-height:40px;border:0;border-left:1px solid #d5decf;background:transparent;border-radius:0 999px 999px 0;cursor:pointer}
+.study-replay:hover{background:#e7f0db}
+.study-replay:focus-visible{outline:2px solid #416d1a;outline-offset:2px}
+.study-replay:disabled{color:#53634e;cursor:default}
+@media(min-width:761px){.study-toolbar{left:16px;transform:none}}
+
+html:not([data-study=original]) body[data-page=home] .identity-hero{display:grid;grid-template-columns:minmax(0,.76fr) minmax(0,1.4fr);column-gap:clamp(32px,5vw,80px);row-gap:30px;min-height:0;padding-top:24px;padding-bottom:0;align-items:start}
+html:not([data-study=original]) .study-mast{grid-column:1/-1;position:relative;padding-bottom:14px;border-bottom:1px solid var(--edge)}
+html:not([data-study=original]) .study-mast h1{margin:0}
+html:not([data-study=original]) body[data-page=home] .identity-name{font-family:var(--font-body,Arial),"PingFang SC",sans-serif;font-size:20px;line-height:1.5;margin:0 0 12px;letter-spacing:.12em}
+html:not([data-study=original]) body[data-page=home] .identity-brand{display:block;font-size:clamp(76px,12vw,208px);line-height:.91;letter-spacing:-.065em;font-weight:500;white-space:nowrap}
+html:not([data-study=original]) body[data-page=home] .identity-role{position:absolute;right:0;top:0;margin:0;font-size:18px;line-height:1.5;letter-spacing:.01em}
+html:not([data-study=original]) body[data-page=home] .identity-copy{padding:5px 0 0;align-self:center}
+html:not([data-study=original]) body[data-page=home] .identity-statement{font-size:clamp(24px,1.85vw,30px);font-weight:400;line-height:1.65;color:var(--ink);max-width:none;margin:0 0 24px;text-wrap:pretty}
+html:not([data-study=original]) .identity-titles{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:4px 14px}
+html:not([data-study=original]) body[data-page=home] .identity-titles li{border:0;border-radius:0;padding:0;font-size:13px;line-height:1.8;color:var(--secondary)}
+html:not([data-study=original]) body[data-page=home] .identity-actions{gap:16px;margin-top:24px}
+html:not([data-study=original]) body[data-page=home] .identity-actions .button{padding:13px 22px;min-height:48px;border-radius:2px}
+html:not([data-study=original]) .identity-actions svg{display:none}
+html:not([data-study=original]) body[data-page=home] .identity-about{border:0;border-bottom:1px solid var(--edge);border-radius:0;padding-inline:0}
+html:not([data-study=original]) body[data-page=home] .scene-selector{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0;border:0;margin:0}
+html:not([data-study=original]) body[data-page=home] .scene-selector button{display:flex;align-items:center;gap:9px;min-height:62px;padding:7px;background:transparent;border:1px solid var(--edge);border-radius:3px;color:var(--secondary);text-align:left;line-height:1.4}
+html:not([data-study=original]) body[data-page=home] .scene-selector button:after{display:none}
+html:not([data-study=original]) body[data-page=home] .scene-selector button[aria-pressed=true]{background:white;border-color:var(--olive);box-shadow:inset 0 -2px var(--grass);color:var(--ink)}
+html:not([data-study=original]) .scene-selector img{width:clamp(50px,5.2vw,85px);height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:1px}
+html:not([data-study=original]) body[data-page=home] .scene-selector .study-scene-label{font-size:14px;display:block;margin:0;color:inherit}
+html:not([data-study=original]) body[data-page=home] .study-scene-label>span{display:block;font-size:12px;margin:3px 0 0;color:var(--secondary)}
+html:not([data-study=original]) body[data-page=home] .scene-perspective,
+html:not([data-study=original]) body[data-page=home] .scene-stage{min-height:0;height:auto;aspect-ratio:1600/900;transform:none;perspective:none}
+html:not([data-study=original]) body[data-page=home] .scene-main{inset:0;transform:none;border-radius:3px;background:transparent;border:0;box-shadow:none}
+html:not([data-study=original]) body[data-page=home] .scene-main img{object-fit:contain;transform:none;width:100%;height:100%;background:transparent}
+html:not([data-study=original]) .scene-open{background:#fff;color:var(--ink);border:1px solid var(--edge);padding:10px 16px;right:12px;top:12px;bottom:auto;left:auto;border-radius:2px}
+html:not([data-study=original]) .scene-open svg{display:none}
+html:not([data-study=original]) body[data-page=home] .scene-open{width:auto;height:auto;min-height:40px}
+html:not([data-study=original]) body[data-page=home] .scene-open>span{display:block}
+html:not([data-study=original]) body[data-page=home] .scene-caption{padding:12px 0 0;align-items:start;border-top:1px solid var(--edge);gap:12px}
+html:not([data-study=original]) body[data-page=home] .scene-caption strong{font-size:16px;font-weight:500}
+html:not([data-study=original]) body[data-page=home] .scene-caption p>span{font-size:13px;margin-top:6px}
+html:not([data-study=original]) .scene-interaction{display:none}
+html:not([data-study=original]) body[data-page=home] .identity-footer{grid-column:1/-1;margin:0;padding:22px 0;min-height:0;font-size:13px;align-items:center}
+html:not([data-study=original]) .identity-footer>span:last-child{font-size:11px}
+
+/* First chapter: a full-frame courtyard photograph precedes the written observation. */
+html:not([data-study=original]) #chapter-0{grid-template-columns:minmax(0,1.4fr) minmax(0,.76fr);gap:clamp(32px,5vw,80px)}
+html:not([data-study=original]) #chapter-0 .chapter-visual{grid-column:1;grid-row:1;background:transparent;border-radius:2px}
+html:not([data-study=original]) #chapter-0 .chapter-copy{grid-column:2;grid-row:1}
+html:not([data-study=original]) #chapter-0 .chapter-copy h3{font-size:clamp(32px,3.4vw,56px);line-height:1.35;max-width:none;text-wrap:balance}
+html:not([data-study=original]) #chapter-0 .chapter-copy h3>.copy-line{display:block;white-space:normal}
+html:not([data-study=original]) #chapter-0 .chapter-label{font-size:14px;margin-bottom:20px;display:flex;align-items:center;gap:12px}
+html:not([data-study=original]) #chapter-0 .chapter-label:before{content:"";width:28px;height:2px;background:var(--grass)}
+html:not([data-study=original]) #chapter-0 .chapter-description{font-size:16px;max-width:none;margin-bottom:24px}
+html:not([data-study=original]) #chapter-0 .chapter-copy>a{font-size:16px}
+html:not([data-study=original]) #chapter-0 .chapter-copy>a>span:last-child{font-size:14px;gap:0}
+html:not([data-study=original]) #chapter-0 .chapter-copy>a svg{display:none}
+html:not([data-study=original]) #chapter-0 .chapter-contribution{font-size:13px;line-height:1.8}
+html:not([data-study=original]) .chapter-heading{border-top:1px solid var(--edge);padding-top:22px}
+html:not([data-study=original]) .is-scroll-enhanced .chapter-sticky{padding-top:0}
+
+/* Finite, visible sequences: title → statement → image. No automatic loops. */
+@media(prefers-reduced-motion:no-preference){
+ html[data-study=motion] .motion-intro .identity-brand{animation:study-title-in .85s cubic-bezier(.16,1,.3,1) both}
+ html[data-study=motion] .motion-intro .identity-statement .copy-line{animation:study-copy-in .65s cubic-bezier(.16,1,.3,1) .12s both}
+ html[data-study=motion] .motion-intro .identity-statement .copy-line:nth-child(2){animation-delay:.22s}
+ html[data-study=motion] .motion-intro .scene-panel:not([hidden]) .scene-main{animation:study-picture-in .9s cubic-bezier(.16,1,.3,1) both}
+ html[data-study=motion] .motion-intro .scene-caption{animation:study-copy-in .65s cubic-bezier(.16,1,.3,1) .2s both}
+ html[data-study=motion] .chapter-section.is-scroll-enhanced .chapter-panel{transition:none!important}
+ html[data-study=motion] .chapter-section .chapter-panel .chapter-copy{transform:none;transition:none}
+ html[data-study=motion] :is(.is-scroll-enhanced .chapter-panel.is-current.study-in-view,.chapter-section:not(.is-scroll-enhanced) .chapter-panel.study-in-view) .chapter-visual{animation:study-picture-in .85s cubic-bezier(.16,1,.3,1) both}
+ html[data-study=motion] :is(.is-scroll-enhanced .chapter-panel.is-current.study-in-view,.chapter-section:not(.is-scroll-enhanced) .chapter-panel.study-in-view) .chapter-copy>*{animation:study-copy-in .65s cubic-bezier(.16,1,.3,1) both}
+ html[data-study=motion] :is(.is-scroll-enhanced .chapter-panel.is-current.study-in-view,.chapter-section:not(.is-scroll-enhanced) .chapter-panel.study-in-view) .chapter-copy h3{animation-delay:.1s}
+ html[data-study=motion] :is(.is-scroll-enhanced .chapter-panel.is-current.study-in-view,.chapter-section:not(.is-scroll-enhanced) .chapter-panel.study-in-view) .chapter-description{animation-delay:.18s}
+ html[data-study=motion] :is(.is-scroll-enhanced .chapter-panel.is-current.study-in-view,.chapter-section:not(.is-scroll-enhanced) .chapter-panel.study-in-view) .chapter-copy>a{animation-delay:.24s}
+ html[data-study=motion] :is(.is-scroll-enhanced .chapter-panel.is-current.study-in-view,.chapter-section:not(.is-scroll-enhanced) .chapter-panel.study-in-view) .chapter-contribution{animation-delay:.28s}
+ html[data-study=motion] .scene-selector button{transition:background .18s,border-color .18s,box-shadow .18s}
+ html[data-study=motion] .scene-open{transition:background .18s,transform .18s}
+ html[data-study=motion] .scene-main:is(:hover,:focus-visible) .scene-open{background:#d9edbf;transform:translateY(-2px)}
+ html[data-study=motion] .identity-actions>a{transition:background .18s,box-shadow .18s}
+ html[data-study=motion] .identity-actions .button:is(:hover,:focus-visible){box-shadow:0 4px 0 #416d1a}
+}
+@keyframes study-title-in{from{opacity:0;transform:translateY(42px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:translateY(0);clip-path:inset(0)}}
+@keyframes study-copy-in{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+@keyframes study-picture-in{from{opacity:.35;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0)}}
+html[data-study=static] :is(.identity-hero,.chapter-section) *,
+html[data-study=static] :is(.identity-hero,.chapter-section) *:before,
+html[data-study=static] :is(.identity-hero,.chapter-section) *:after{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){
+ html:not([data-study=original]) .identity-hero *,html:not([data-study=original]) .chapter-section *{animation:none!important;transition:none!important}
+}
+@media(min-width:1800px){html:not([data-study=original]) body[data-page=home] .identity-brand{font-size:208px}}
+@media(max-width:1100px){
+ html:not([data-study=original]) body[data-page=home] .identity-hero{column-gap:32px;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+ html:not([data-study=original]) body[data-page=home] .identity-brand{font-size:14vw}
+ html:not([data-study=original]) body[data-page=home] .scene-selector{grid-template-columns:1fr}
+ html:not([data-study=original]) body[data-page=home] .scene-selector button{min-height:50px}
+ html:not([data-study=original]) .scene-selector img{width:60px}
+ html:not([data-study=original]) body[data-page=home] .identity-statement{font-size:26px}
+}
+@media(max-width:760px){
+ html:not([data-study=original]) body[data-page=home] .identity-hero{grid-template-columns:minmax(0,1fr);row-gap:24px;padding-top:24px}
+ html:not([data-study=original]) .study-mast{padding-bottom:18px}
+ html:not([data-study=original]) body[data-page=home] .identity-name{font-size:18px;margin-bottom:18px}
+ html:not([data-study=original]) body[data-page=home] .identity-role{font-size:14px;top:2px}
+ html:not([data-study=original]) body[data-page=home] .identity-brand{font-size:18vw;letter-spacing:-.065em;line-height:1}
+ html:not([data-study=original]) body[data-page=home] .identity-copy{padding:0}
+ html:not([data-study=original]) body[data-page=home] .identity-statement{font-size:25px;max-width:16em;margin-bottom:20px}
+ html:not([data-study=original]) body[data-page=home] .scene-selector{grid-template-columns:1fr 1fr;gap:10px}
+ html:not([data-study=original]) body[data-page=home] .scene-selector button{min-height:58px;gap:7px}
+ html:not([data-study=original]) .scene-selector img{width:52px}
+ html:not([data-study=original]) .identity-titles{margin-top:18px;gap:2px 12px}
+ html:not([data-study=original]) body[data-page=home] .identity-titles li{font-size:12px}
+ html:not([data-study=original]) body[data-page=home] .identity-actions{margin-top:18px}
+ html:not([data-study=original]) body[data-page=home] .scene-perspective,
+ html:not([data-study=original]) body[data-page=home] .scene-stage{min-height:0;height:auto;aspect-ratio:1600/900}
+ html:not([data-study=original]) .scene-open{font-size:12px;min-height:36px;padding:6px 10px;top:10px;right:10px}
+ html:not([data-study=original]) body[data-page=home] .scene-caption strong{font-size:15px}
+ html:not([data-study=original]) body[data-page=home] .identity-footer{margin:0;padding:18px 0;gap:12px}
+ html:not([data-study=original]) .identity-footer>span:last-child{display:none}
+ html:not([data-study=original]) #chapter-0{display:flex;gap:24px}
+ html:not([data-study=original]) #chapter-0 .chapter-copy h3{font-size:34px;max-width:none}
+ html:not([data-study=original]) #chapter-0 .chapter-visual{aspect-ratio:1600/1067}
+ html:not([data-study=original]) #chapter-0 .chapter-description{font-size:16px}
+ .study-toolbar{bottom:10px;max-width:calc(100vw - 20px);gap:2px;padding:4px 5px}
+ .study-toolbar-label{padding:0 6px;font-size:11px}
+ .study-toolbar a{padding:9px 10px;font-size:12px;min-height:40px}
+ .study-toolbar-label{display:none}
+ .study-replay{padding:9px 10px;font-size:12px;min-height:40px}
+}

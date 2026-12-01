@@ -1,0 +1,20 @@
+.image-card-open,.archive-open>svg,.tool-open>svg{display:none}
+.gallery-navigation{display:flex;align-items:center;gap:12px}
+.gallery-navigation[hidden]{display:none}
+.gallery-navigation button{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid #778074;border-radius:50%;background:transparent;color:#f6f7f3;font:32px/1 Arial,sans-serif;cursor:pointer}
+.gallery-navigation button:hover{background:#ffffff15}
+.gallery-navigation button:focus-visible{outline:2px solid #dce6d2;outline-offset:3px}
+.gallery-position{min-width:44px;text-align:center;font-variant-numeric:tabular-nums;font-size:13px}
+.gallery-grouped .gallery-canvas{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.gallery-grouped .gallery-canvas img{-webkit-user-drag:none}
+.film-awards{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.film-awards a{display:inline-flex;align-items:center;min-height:36px;padding:7px 11px;border:1px solid var(--edge);border-radius:4px;background:var(--soft);color:var(--ink);font-size:12px;line-height:1.5;text-decoration:none}
+.film-awards a:hover{border-color:var(--olive);color:var(--olive)}
+.film-awards a:focus-visible{outline:2px solid var(--olive);outline-offset:4px}
+.site-top{position:fixed;right:max(24px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));z-index:95;display:flex;align-items:center;justify-content:center;width:52px;height:52px;padding:0;border:1px solid #817398;border-radius:50%;background:#191622ed;color:#fff;box-shadow:0 4px 18px #0003;font:500 12px/1 Arial,sans-serif;letter-spacing:.08em;cursor:pointer;touch-action:manipulation}
+.site-top:hover{background:#43355e;border-color:#b7a3d5}
+.site-top:focus-visible{outline:3px solid #6dcde5;outline-offset:4px}
+@media(max-width:600px){
+  .site-top{right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:48px;height:48px}
+  .ref-review,.study-toolbar{bottom:80px}
+}

@@ -1,0 +1,29 @@
+/* A short constellation signature, sharing the homepage's palette. */
+#star-intro{display:none;position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:#08090e;color:#f2f3f8;z-index:200}
+html[data-star-intro=pending] #star-intro,#star-intro[open]{display:block}
+#star-intro::backdrop{background:transparent}
+html[data-star-intro]{overflow:hidden}
+.star-intro-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.star-intro-copy{position:absolute;top:57%;left:0;width:100%;padding:0 24px;text-align:center;opacity:0;pointer-events:none}
+.star-intro-name{display:block;font:500 clamp(35px,5.5vw,76px)/1.2 Archivo,Arial,sans-serif;letter-spacing:.2em;text-indent:.2em;color:#f2f3f8}
+.star-intro-line{margin:22px 0 0;color:#aaa9c4;font-size:clamp(12px,1.1vw,16px);line-height:1.8;letter-spacing:.16em}
+.star-intro-label{position:absolute;left:clamp(24px,5vw,80px);top:clamp(26px,5vh,56px);margin:0;color:#a9a6bc;font-size:12px;letter-spacing:.2em}
+.star-intro-skip{position:absolute;right:max(24px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));min-height:44px;padding:11px 19px;border:1px solid #5d536f;border-radius:999px;background:#10111bcc;color:#c8c4d7;font:inherit;font-size:12px;cursor:pointer}
+.star-intro-skip:hover{border-color:#a795cb;color:#fff}
+.star-intro-skip:focus-visible{outline:2px solid #8dd8eb;outline-offset:5px}
+html:is([data-star-intro=pending],[data-star-intro=playing]) :is(.ref-title-solid,.ref-title-second,.ref-hero-art){animation:none;opacity:0}
+#hero-title[tabindex="-1"]:focus{outline:none}
+.ref-review .star-intro-replay{display:flex;align-items:center;min-height:38px;padding:10px 13px;border:0;border-left:1px solid #4c455d;border-radius:0 999px 999px 0;background:transparent;color:#c4bed5;font:inherit;cursor:pointer}
+.ref-review .star-intro-replay:hover{color:#fff;background:#ffffff0d}
+.ref-review .star-intro-replay[hidden]{display:none}
+@media(max-width:600px){
+  .star-intro-name{font-size:clamp(30px,8.5vw,48px);letter-spacing:.16em;text-indent:.16em}
+  .star-intro-line{margin-top:18px;font-size:12px;letter-spacing:.08em}
+  .star-intro-label{font-size:11px}
+  .ref-review a,.ref-review .star-intro-replay{font-size:11px;padding:10px 8px}
+  .ref-review{gap:2px}
+}
+@media(prefers-reduced-motion:reduce){
+  html[data-star-intro] #star-intro{display:none}
+  html[data-star-intro] :is(.ref-title-solid,.ref-title-second,.ref-hero-art){opacity:1;animation:none}
+}
